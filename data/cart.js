@@ -44,3 +44,13 @@ export function removeFromCart(productId){
     saveToCart();
 
 }
+export function updateDeliveryOption(productId,deliveryOptionId){
+    let matchingProduct;
+    cart.forEach((cartItem)=>{
+        if(cartItem.productId===productId){
+            matchingProduct=cartItem;
+        }
+    });
+    matchingProduct.deliveryOptionId=deliveryOptionId;
+    saveToCart();
+}
